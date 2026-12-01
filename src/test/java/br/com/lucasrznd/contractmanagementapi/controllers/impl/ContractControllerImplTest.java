@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static br.com.lucasrznd.contractmanagementapi.common.ContractConstants.*;
+import static br.com.lucasrznd.contractmanagementapi.common.SellerConstants.SELLER_ID;
 import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.isNull;
@@ -168,13 +169,13 @@ class ContractControllerImplTest {
     @Test
     public void listContracts_WithCompanyAndSellerAndDateRange_ReturnsOk() throws Exception {
         when(service.list(LocalDate.of(2024, 1, 1),
-                LocalDate.of(2025, 1, 1), 1L, 1L)).thenReturn(List.of(CONTRACT_RESPONSE));
+                LocalDate.of(2025, 1, 1), 1L, SELLER_ID)).thenReturn(List.of(CONTRACT_RESPONSE));
 
         mockMvc.perform(get("/contracts/list")
                         .param("startDate", "2024-01-01")
                         .param("endDate", "2025-01-01")
                         .param("companyId", "1")
-                        .param("sellerId", "1"))
+                        .param("sellerId", SELLER_ID.toString()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)));
     }

@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public interface ContractRepository extends JpaRepository<Contract, Long>, JpaSpecificationExecutor<Contract> {
@@ -29,8 +30,8 @@ public interface ContractRepository extends JpaRepository<Contract, Long>, JpaSp
     @Query("SELECT c FROM Contract c WHERE (:companyId IS NULL OR c.clientCompany.id = :companyId) " +
             "AND (:sellerId IS NULL OR c.seller.id = :sellerId) " +
             "AND c.startDate BETWEEN :startDate AND :endDate")
-    List<Contract> findByCompanyAndSellerAndDateRange(LocalDate startDate, LocalDate endDate, Long companyId, Long sellerId);
+    List<Contract> findByCompanyAndSellerAndDateRange(LocalDate startDate, LocalDate endDate, Long companyId, UUID sellerId);
 
-    List<Contract> findByClientCompanyIdAndSellerId(Long companyId, Long sellerId);
+    List<Contract> findByClientCompanyIdAndSellerId(Long companyId, UUID sellerId);
 
 }

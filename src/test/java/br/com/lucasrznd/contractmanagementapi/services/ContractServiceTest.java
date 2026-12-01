@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static br.com.lucasrznd.contractmanagementapi.common.ContractConstants.*;
+import static br.com.lucasrznd.contractmanagementapi.common.SellerConstants.SELLER_ID;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -225,14 +226,14 @@ class ContractServiceTest {
     @Test
     public void listContracts_WithCompanyAndSellerAndDateRange_ReturnsContracts() {
         when(repository.findByCompanyAndSellerAndDateRange(LocalDate.of(2024, 1, 1),
-                LocalDate.of(2025, 1, 1), 1L, 1L)).thenReturn(CONTRACT_ENTITY_LIST);
+                LocalDate.of(2025, 1, 1), 1L, SELLER_ID)).thenReturn(CONTRACT_ENTITY_LIST);
         when(mapper.toResponse(CONTRACT_ENTITY_LIST.get(0))).thenReturn(CONTRACT_RESPONSE);
 
-        var contracts = service.list(LocalDate.of(2024, 1, 1), LocalDate.of(2025, 1, 1), 1L, 1L);
+        var contracts = service.list(LocalDate.of(2024, 1, 1), LocalDate.of(2025, 1, 1), 1L, SELLER_ID);
 
         assertThat(contracts).isNotEmpty();
         assertThat(contracts.size()).isEqualTo(1);
-        verify(repository).findByCompanyAndSellerAndDateRange(LocalDate.of(2024, 1, 1), LocalDate.of(2025, 1, 1), 1L, 1L);
+        verify(repository).findByCompanyAndSellerAndDateRange(LocalDate.of(2024, 1, 1), LocalDate.of(2025, 1, 1), 1L, SELLER_ID);
         verify(mapper).toResponse(CONTRACT_ENTITY_LIST.get(0));
     }
 

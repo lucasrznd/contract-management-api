@@ -23,6 +23,7 @@ import response.DocResponse;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 import static org.springframework.http.MediaType.*;
 
@@ -89,8 +90,8 @@ public interface ContractController {
                                                 @RequestParam(name = "endDate") LocalDate endDate,
                                                 @Parameter(description = "Company Id", example = "1")
                                                 @RequestParam(name = "companyId", required = false) Long companyId,
-                                                @Parameter(description = "Seller Id", example = "1")
-                                                @RequestParam(name = "sellerId", required = false) Long sellerId);
+                                                @Parameter(description = "Seller Id", example = "0196f8a2-7c3e-7a41-9b2d-5e8f4c1a2b3c")
+                                                @RequestParam(name = "sellerId", required = false) UUID sellerId);
 
     @Operation(summary = "Find filtered contracts")
     @ApiResponses(value = {
@@ -102,8 +103,8 @@ public interface ContractController {
     @GetMapping("/find")
     ResponseEntity<List<ContractResponse>> findByCompanyAndSeller(@Parameter(description = "Company Id", example = "1")
                                                                   @RequestParam(name = "companyId") Long companyId,
-                                                                  @Parameter(description = "Seller Id", example = "1")
-                                                                  @RequestParam(name = "sellerId") Long sellerId);
+                                                                  @Parameter(description = "Seller Id", example = "0196f8a2-7c3e-7a41-9b2d-5e8f4c1a2b3c")
+                                                                  @RequestParam(name = "sellerId") UUID sellerId);
 
     @Operation(summary = "Returns quantity of contracts")
     @ApiResponses(value = {

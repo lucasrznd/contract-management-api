@@ -14,6 +14,7 @@ import response.DocResponse;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 import static org.springframework.http.HttpHeaders.CONTENT_DISPOSITION;
 import static org.springframework.http.HttpStatus.CREATED;
@@ -46,12 +47,12 @@ public class ContractControllerImpl implements ContractController {
     }
 
     @Override
-    public ResponseEntity<List<ContractResponse>> list(LocalDate startDate, LocalDate endDate, Long companyId, Long sellerId) {
+    public ResponseEntity<List<ContractResponse>> list(LocalDate startDate, LocalDate endDate, Long companyId, UUID sellerId) {
         return ResponseEntity.ok().body(service.list(startDate, endDate, companyId, sellerId));
     }
 
     @Override
-    public ResponseEntity<List<ContractResponse>> findByCompanyAndSeller(Long companyId, Long sellerId) {
+    public ResponseEntity<List<ContractResponse>> findByCompanyAndSeller(Long companyId, UUID sellerId) {
         return ResponseEntity.ok().body(service.findByCompanyAndSeller(companyId, sellerId));
     }
 

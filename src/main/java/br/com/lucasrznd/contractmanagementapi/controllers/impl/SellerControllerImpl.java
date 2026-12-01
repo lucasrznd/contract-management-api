@@ -11,6 +11,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.UUID;
+
 import static org.springframework.http.HttpStatus.CREATED;
 
 @RestController
@@ -30,17 +32,17 @@ public class SellerControllerImpl implements SellerController {
     }
 
     @Override
-    public ResponseEntity<SellerResponse> findById(Long id) {
+    public ResponseEntity<SellerResponse> findById(UUID id) {
         return ResponseEntity.ok().body(service.findById(id));
     }
 
     @Override
-    public ResponseEntity<SellerResponse> update(Long id, UpdateSellerRequest request) {
+    public ResponseEntity<SellerResponse> update(UUID id, UpdateSellerRequest request) {
         return ResponseEntity.ok().body(service.update(id, request));
     }
 
     @Override
-    public ResponseEntity<Void> delete(Long id) {
+    public ResponseEntity<Void> delete(UUID id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }

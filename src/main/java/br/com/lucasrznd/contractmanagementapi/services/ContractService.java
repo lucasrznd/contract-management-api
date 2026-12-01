@@ -22,6 +22,7 @@ import java.nio.file.Files;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 import java.util.Locale;
 
 @Service
@@ -66,13 +67,13 @@ public class ContractService {
         return repository.findLastFiveOrderByIdDesc().stream().map(mapper::toResponse).toList();
     }
 
-    public List<ContractResponse> list(LocalDate startDate, LocalDate endDate, Long companyId, Long sellerId) {
+    public List<ContractResponse> list(LocalDate startDate, LocalDate endDate, Long companyId, UUID sellerId) {
         return repository
                 .findByCompanyAndSellerAndDateRange(startDate, endDate, companyId, sellerId)
                 .stream().map(mapper::toResponse).toList();
     }
 
-    public List<ContractResponse> findByCompanyAndSeller(Long companyId, Long sellerId) {
+    public List<ContractResponse> findByCompanyAndSeller(Long companyId, UUID sellerId) {
         return repository.findByClientCompanyIdAndSellerId(companyId, sellerId)
                 .stream().map(mapper::toResponse).toList();
     }

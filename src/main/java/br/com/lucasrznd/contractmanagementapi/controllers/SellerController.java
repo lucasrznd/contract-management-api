@@ -20,6 +20,8 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import static org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE;
 
@@ -65,8 +67,8 @@ public interface SellerController {
                     mediaType = APPLICATION_JSON_VALUE, schema = @Schema(implementation = StandardError.class)))
     })
     @GetMapping("/{id}")
-    ResponseEntity<SellerResponse> findById(@Parameter(description = "Seller id", required = true, example = "1")
-                                            @PathVariable(name = "id") Long id);
+    ResponseEntity<SellerResponse> findById(@Parameter(description = "Seller id", required = true, example = "0196f8a2-7c3e-7a41-9b2d-5e8f4c1a2b3c")
+                                            @PathVariable(name = "id") UUID id);
 
     @Operation(summary = "Update seller")
     @ApiResponses(value = {
@@ -82,8 +84,8 @@ public interface SellerController {
                     mediaType = APPLICATION_JSON_VALUE, schema = @Schema(implementation = StandardError.class)))
     })
     @PutMapping(value = "/{id}", consumes = MULTIPART_FORM_DATA_VALUE)
-    ResponseEntity<SellerResponse> update(@Parameter(description = "Seller id", required = true, example = "1")
-                                          @PathVariable(name = "id") Long id,
+    ResponseEntity<SellerResponse> update(@Parameter(description = "Seller id", required = true, example = "0196f8a2-7c3e-7a41-9b2d-5e8f4c1a2b3c")
+                                          @PathVariable(name = "id") UUID id,
                                           @ModelAttribute @Valid UpdateSellerRequest request);
 
     @Operation(summary = "Delete seller")
@@ -97,7 +99,7 @@ public interface SellerController {
                     mediaType = APPLICATION_JSON_VALUE, array = @ArraySchema(schema = @Schema(implementation = StandardError.class))))
     })
     @DeleteMapping("/{id}")
-    ResponseEntity<Void> delete(@Parameter(description = "Seller id", required = true, example = "1")
-                                @PathVariable(name = "id") Long id);
+    ResponseEntity<Void> delete(@Parameter(description = "Seller id", required = true, example = "0196f8a2-7c3e-7a41-9b2d-5e8f4c1a2b3c")
+                                @PathVariable(name = "id") UUID id);
 
 }

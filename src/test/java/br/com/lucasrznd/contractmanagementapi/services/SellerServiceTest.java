@@ -124,32 +124,32 @@ class SellerServiceTest {
 
     @Test
     public void findSellerById_WithExistingId_ReturnsSeller() {
-        when(repository.findById(1L)).thenReturn(Optional.of(SELLER_ENTITY));
+        when(repository.findById(SELLER_ID)).thenReturn(Optional.of(SELLER_ENTITY));
         when(mapper.toResponse(SELLER_ENTITY)).thenReturn(SELLER_RESPONSE);
 
-        var foundSeller = service.findById(1L);
+        var foundSeller = service.findById(SELLER_ID);
 
         assertThat(foundSeller).isEqualTo(SELLER_RESPONSE);
-        verify(repository).findById(1L);
+        verify(repository).findById(SELLER_ID);
         verify(mapper).toResponse(SELLER_ENTITY);
     }
 
     @Test
     public void findSellerById_WithUnexistingId_ThrowsException() {
-        when(repository.findById(1L)).thenReturn(Optional.empty());
+        when(repository.findById(SELLER_ID)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.findById(1L)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> service.findById(SELLER_ID)).isInstanceOf(ResourceNotFoundException.class);
         verify(mapper, times(0)).toResponse(any());
     }
 
     @Test
     public void updateSeller_WithExistingId_ReturnsUpdatedSeller() {
-        when(repository.findById(1L)).thenReturn(Optional.of(SELLER_ENTITY));
+        when(repository.findById(SELLER_ID)).thenReturn(Optional.of(SELLER_ENTITY));
         when(mapper.update(UPDATE_SELLER_REQUEST, SELLER_ENTITY)).thenReturn(UPDATED_ENTITY);
         when(repository.save(UPDATED_ENTITY)).thenReturn(UPDATED_ENTITY);
         when(mapper.toResponse(UPDATED_ENTITY)).thenReturn(SELLER_RESPONSE);
 
-        var updatedSeller = service.update(1L, UPDATE_SELLER_REQUEST);
+        var updatedSeller = service.update(SELLER_ID, UPDATE_SELLER_REQUEST);
 
         assertThat(updatedSeller).isNotNull();
         assertThat(UPDATED_ENTITY.getImageKey()).isEqualTo(IMAGE_KEY);
@@ -162,13 +162,13 @@ class SellerServiceTest {
     public void updateSeller_WithNewImage_ReplacesImageAndDeletesOldOne() {
         var request = UPDATE_SELLER_REQUEST_WITH_IMAGE;
         var seller = newSeller(IMAGE_KEY);
-        when(repository.findById(1L)).thenReturn(Optional.of(seller));
+        when(repository.findById(SELLER_ID)).thenReturn(Optional.of(seller));
         when(mapper.update(request, seller)).thenReturn(seller);
         when(storageService.upload(SELLER_IMAGE, SELLER_IMAGES)).thenReturn(NEW_IMAGE_KEY);
         when(repository.save(seller)).thenReturn(seller);
         when(mapper.toResponse(seller)).thenReturn(SELLER_RESPONSE);
 
-        service.update(1L, request);
+        service.update(SELLER_ID, request);
 
         assertThat(seller.getImageKey()).isEqualTo(NEW_IMAGE_KEY);
         verify(storageService).delete(IMAGE_KEY);
@@ -179,35 +179,35 @@ class SellerServiceTest {
     public void updateSeller_WithNewImageAndDeleteFailure_StillReturnsUpdatedSeller() {
         var request = UPDATE_SELLER_REQUEST_WITH_IMAGE;
         var seller = newSeller(IMAGE_KEY);
-        when(repository.findById(1L)).thenReturn(Optional.of(seller));
+        when(repository.findById(SELLER_ID)).thenReturn(Optional.of(seller));
         when(mapper.update(request, seller)).thenReturn(seller);
         when(storageService.upload(SELLER_IMAGE, SELLER_IMAGES)).thenReturn(NEW_IMAGE_KEY);
         when(repository.save(seller)).thenReturn(seller);
         when(mapper.toResponse(seller)).thenReturn(SELLER_RESPONSE);
         doThrow(StorageException.class).when(storageService).delete(IMAGE_KEY);
 
-        assertThat(service.update(1L, request)).isEqualTo(SELLER_RESPONSE);
+        assertThat(service.update(SELLER_ID, request)).isEqualTo(SELLER_RESPONSE);
     }
 
     @Test
     public void updateSeller_WithNewImageAndRepositoryFailure_KeepsOldImage() {
         var request = UPDATE_SELLER_REQUEST_WITH_IMAGE;
         var seller = newSeller(IMAGE_KEY);
-        when(repository.findById(1L)).thenReturn(Optional.of(seller));
+        when(repository.findById(SELLER_ID)).thenReturn(Optional.of(seller));
         when(mapper.update(request, seller)).thenReturn(seller);
         when(storageService.upload(SELLER_IMAGE, SELLER_IMAGES)).thenReturn(NEW_IMAGE_KEY);
         when(repository.save(seller)).thenThrow(DataIntegrityViolationException.class);
 
-        assertThatThrownBy(() -> service.update(1L, request)).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> service.update(SELLER_ID, request)).isInstanceOf(DataIntegrityViolationException.class);
         verify(storageService).delete(NEW_IMAGE_KEY);
         verify(storageService, times(0)).delete(IMAGE_KEY);
     }
 
     @Test
     public void updateSeller_WithUnexistingId_ThrowsException() {
-        when(repository.findById(1L)).thenReturn(Optional.empty());
+        when(repository.findById(SELLER_ID)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.update(1L, UPDATE_SELLER_REQUEST)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> service.update(SELLER_ID, UPDATE_SELLER_REQUEST)).isInstanceOf(ResourceNotFoundException.class);
         verifyNoStorageChanges();
     }
 
@@ -228,28 +228,28 @@ class SellerServiceTest {
 
     @Test
     public void deleteSeller_WithExistingId_DoesNotThrowAnyException() {
-        when(repository.findById(1L)).thenReturn(Optional.of(SELLER_ENTITY));
+        when(repository.findById(SELLER_ID)).thenReturn(Optional.of(SELLER_ENTITY));
 
-        assertThatCode(() -> service.delete(1L)).doesNotThrowAnyException();
-        verify(repository).findById(1L);
+        assertThatCode(() -> service.delete(SELLER_ID)).doesNotThrowAnyException();
+        verify(repository).findById(SELLER_ID);
         verify(repository).delete(any(Seller.class));
         verify(storageService).delete(IMAGE_KEY);
     }
 
     @Test
     public void deleteSeller_WithRepositoryFailure_KeepsImage() {
-        when(repository.findById(1L)).thenReturn(Optional.of(SELLER_ENTITY));
+        when(repository.findById(SELLER_ID)).thenReturn(Optional.of(SELLER_ENTITY));
         doThrow(DataIntegrityViolationException.class).when(repository).delete(SELLER_ENTITY);
 
-        assertThatThrownBy(() -> service.delete(1L)).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> service.delete(SELLER_ID)).isInstanceOf(DataIntegrityViolationException.class);
         verifyNoStorageChanges();
     }
 
     @Test
     public void deleteSeller_WithUnexistingId_ThrowsException() {
-        assertThatCode(() -> service.delete(1L)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatCode(() -> service.delete(SELLER_ID)).isInstanceOf(ResourceNotFoundException.class);
 
-        verify(repository).findById(1L);
+        verify(repository).findById(SELLER_ID);
         verify(repository, times(0)).delete(any(Seller.class));
         verifyNoStorageChanges();
     }
