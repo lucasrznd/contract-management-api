@@ -6,7 +6,11 @@ import br.com.lucasrznd.contractmanagementapi.dtos.response.CompanyResponse;
 import br.com.lucasrznd.contractmanagementapi.entities.ClientCompany;
 import org.springframework.mock.web.MockMultipartFile;
 
+import java.util.UUID;
+
 public abstract class CompanyConstants {
+
+    public static final UUID COMPANY_ID = UUID.fromString("0196f8a2-9d41-7c25-8e3f-1b6a4d7c9e20");
 
     public static final String COMPANY_IMAGE_KEY = "images/companies/2f1b6d4e-8c3a-4b7e-9d21-5a6c7e8f9012.png";
 
@@ -19,13 +23,13 @@ public abstract class CompanyConstants {
             "application/pdf", new byte[]{1, 2, 3});
 
     public static ClientCompany COMPANY_ENTITY = new ClientCompany(
-            1L, "Magazine Luiza Sa", "Magazine Luiza", "00000000000100", "00000000000", "120000385",
+            COMPANY_ID, "Magazine Luiza Sa", "Magazine Luiza", "00000000000100", "00000000000", "120000385",
             "43988888888", "magalu@mail.com", "Rua Principal", "Centro", 1212, "Jacarezinho", "Parana",
             "01153000", COMPANY_IMAGE_KEY
     );
 
     public static ClientCompany UPDATED_ENTITY = new ClientCompany(
-            1L, "Magazine Luiza Sa", "Magazine Luiza", "00000000000100", "00000000000", "120000385",
+            COMPANY_ID, "Magazine Luiza Sa", "Magazine Luiza", "00000000000100", "00000000000", "120000385",
             "43988888888", "magalu@mail.com", "Rua Principal", "Centro", 1212, "Jacarezinho",
             "Parana", "01153000", COMPANY_IMAGE_KEY
     );
@@ -50,7 +54,7 @@ public abstract class CompanyConstants {
     public static UpdateCompanyRequest UPDATE_COMPANY_REQUEST_WITH_IMAGE = UPDATE_COMPANY_REQUEST.withImage(COMPANY_IMAGE);
 
     public static CompanyResponse COMPANY_RESPONSE = new CompanyResponse(
-            1L, "Magazine Luiza Sa", "Magazine Luiza", "00000000000100", "00000000000", "120000385",
+            COMPANY_ID, "Magazine Luiza Sa", "Magazine Luiza", "00000000000100", "00000000000", "120000385",
             "43988888888", "magalu@mail.com", "Rua Principal", "Centro", 1212, "Jacarezinho",
             "Parana", "01153000", COMPANY_IMAGE_URL
     );

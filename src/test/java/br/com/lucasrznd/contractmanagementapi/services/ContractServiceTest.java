@@ -20,6 +20,8 @@ import java.util.List;
 import java.util.Optional;
 
 import static br.com.lucasrznd.contractmanagementapi.common.ContractConstants.*;
+import static br.com.lucasrznd.contractmanagementapi.common.CompanyConstants.COMPANY_ID;
+import static br.com.lucasrznd.contractmanagementapi.common.SellerConstants.SELLER_ID;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -139,32 +141,32 @@ class ContractServiceTest {
 
     @Test
     public void findContractById_WithExistingId_ReturnsContract() {
-        when(repository.findById(1L)).thenReturn(Optional.of(CONTRACT_ENTITY));
+        when(repository.findById(CONTRACT_ID)).thenReturn(Optional.of(CONTRACT_ENTITY));
         when(mapper.toResponse(CONTRACT_ENTITY)).thenReturn(CONTRACT_RESPONSE);
 
-        var foundContract = service.findById(1L);
+        var foundContract = service.findById(CONTRACT_ID);
 
         assertThat(foundContract).isEqualTo(CONTRACT_RESPONSE);
-        verify(repository).findById(1L);
+        verify(repository).findById(CONTRACT_ID);
         verify(mapper).toResponse(CONTRACT_ENTITY);
     }
 
     @Test
     public void findContractById_WithUnexistingId_ThrowsException() {
-        when(repository.findById(1L)).thenReturn(Optional.empty());
+        when(repository.findById(CONTRACT_ID)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.findById(1L)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> service.findById(CONTRACT_ID)).isInstanceOf(ResourceNotFoundException.class);
         verify(mapper, times(0)).toResponse(any());
     }
 
     @Test
     public void updateContract_WithExistingId_ReturnsUpdatedContract() {
-        when(repository.findById(1L)).thenReturn(Optional.of(CONTRACT_ENTITY));
+        when(repository.findById(CONTRACT_ID)).thenReturn(Optional.of(CONTRACT_ENTITY));
         when(mapper.update(UPDATE_CONTRACT_REQUEST, CONTRACT_ENTITY)).thenReturn(UPDATED_ENTITY);
         when(repository.save(UPDATED_ENTITY)).thenReturn(UPDATED_ENTITY);
         when(mapper.toResponse(UPDATED_ENTITY)).thenReturn(CONTRACT_RESPONSE);
 
-        var updatedContract = service.update(1L, UPDATE_CONTRACT_REQUEST);
+        var updatedContract = service.update(CONTRACT_ID, UPDATE_CONTRACT_REQUEST);
 
         assertThat(updatedContract).isNotNull();
         verify(mapper).update(UPDATE_CONTRACT_REQUEST, CONTRACT_ENTITY);
@@ -173,9 +175,9 @@ class ContractServiceTest {
 
     @Test
     public void updateContract_WithUnexistingId_ThrowsException() {
-        when(repository.findById(1L)).thenReturn(Optional.empty());
+        when(repository.findById(CONTRACT_ID)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.update(1L, UPDATE_CONTRACT_REQUEST)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> service.update(CONTRACT_ID, UPDATE_CONTRACT_REQUEST)).isInstanceOf(ResourceNotFoundException.class);
     }
 
     @Test
@@ -225,14 +227,14 @@ class ContractServiceTest {
     @Test
     public void listContracts_WithCompanyAndSellerAndDateRange_ReturnsContracts() {
         when(repository.findByCompanyAndSellerAndDateRange(LocalDate.of(2024, 1, 1),
-                LocalDate.of(2025, 1, 1), 1L, 1L)).thenReturn(CONTRACT_ENTITY_LIST);
+                LocalDate.of(2025, 1, 1), COMPANY_ID, SELLER_ID)).thenReturn(CONTRACT_ENTITY_LIST);
         when(mapper.toResponse(CONTRACT_ENTITY_LIST.get(0))).thenReturn(CONTRACT_RESPONSE);
 
-        var contracts = service.list(LocalDate.of(2024, 1, 1), LocalDate.of(2025, 1, 1), 1L, 1L);
+        var contracts = service.list(LocalDate.of(2024, 1, 1), LocalDate.of(2025, 1, 1), COMPANY_ID, SELLER_ID);
 
         assertThat(contracts).isNotEmpty();
         assertThat(contracts.size()).isEqualTo(1);
-        verify(repository).findByCompanyAndSellerAndDateRange(LocalDate.of(2024, 1, 1), LocalDate.of(2025, 1, 1), 1L, 1L);
+        verify(repository).findByCompanyAndSellerAndDateRange(LocalDate.of(2024, 1, 1), LocalDate.of(2025, 1, 1), COMPANY_ID, SELLER_ID);
         verify(mapper).toResponse(CONTRACT_ENTITY_LIST.get(0));
     }
 
@@ -261,18 +263,18 @@ class ContractServiceTest {
 
     @Test
     public void deleteContract_WithExistingId_DoesNotThrowAnyException() {
-        when(repository.findById(1L)).thenReturn(Optional.of(CONTRACT_ENTITY));
+        when(repository.findById(CONTRACT_ID)).thenReturn(Optional.of(CONTRACT_ENTITY));
 
-        assertThatCode(() -> service.delete(1L)).doesNotThrowAnyException();
-        verify(repository).findById(1L);
+        assertThatCode(() -> service.delete(CONTRACT_ID)).doesNotThrowAnyException();
+        verify(repository).findById(CONTRACT_ID);
         verify(repository).delete(any(Contract.class));
     }
 
     @Test
     public void deleteContract_WithUnexistingId_ThrowsException() {
-        assertThatCode(() -> service.delete(1L)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatCode(() -> service.delete(CONTRACT_ID)).isInstanceOf(ResourceNotFoundException.class);
 
-        verify(repository).findById(1L);
+        verify(repository).findById(CONTRACT_ID);
         verify(repository, times(0)).delete(any(Contract.class));
     }
 

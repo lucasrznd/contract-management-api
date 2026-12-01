@@ -1,7 +1,10 @@
 package br.com.lucasrznd.contractmanagementapi.entities;
 
+import br.com.lucasrznd.contractmanagementapi.utils.UuidV7;
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -13,8 +16,8 @@ import lombok.*;
 public class Seller {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @UuidV7
+    private UUID id;
     private String name;
     private String phoneNumber;
 

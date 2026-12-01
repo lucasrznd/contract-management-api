@@ -20,6 +20,8 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import static org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE;
 import static org.springframework.http.MediaType.TEXT_PLAIN_VALUE;
@@ -77,8 +79,8 @@ public interface CompanyController {
                     mediaType = APPLICATION_JSON_VALUE, schema = @Schema(implementation = StandardError.class)))
     })
     @GetMapping("/{id}")
-    ResponseEntity<CompanyResponse> findById(@Parameter(description = "Company id", required = true, example = "1")
-                                             @PathVariable(name = "id") Long id);
+    ResponseEntity<CompanyResponse> findById(@Parameter(description = "Company id", required = true, example = "0196f8a2-9d41-7c25-8e3f-1b6a4d7c9e20")
+                                             @PathVariable(name = "id") UUID id);
 
     @Operation(summary = "Update company")
     @ApiResponses(value = {
@@ -96,8 +98,8 @@ public interface CompanyController {
             ))
     })
     @PutMapping(value = "/{id}", consumes = MULTIPART_FORM_DATA_VALUE)
-    ResponseEntity<CompanyResponse> update(@Parameter(description = "Company id", required = true, example = "1")
-                                           @PathVariable(name = "id") Long id,
+    ResponseEntity<CompanyResponse> update(@Parameter(description = "Company id", required = true, example = "0196f8a2-9d41-7c25-8e3f-1b6a4d7c9e20")
+                                           @PathVariable(name = "id") UUID id,
                                            @ModelAttribute @Valid UpdateCompanyRequest request);
 
     @Operation(summary = "Delete company")
@@ -111,7 +113,7 @@ public interface CompanyController {
                     mediaType = APPLICATION_JSON_VALUE, array = @ArraySchema(schema = @Schema(implementation = StandardError.class))))
     })
     @DeleteMapping("/{id}")
-    ResponseEntity<Void> delete(@Parameter(description = "Company id", required = true, example = "1")
-                                @PathVariable(name = "id") Long id);
+    ResponseEntity<Void> delete(@Parameter(description = "Company id", required = true, example = "0196f8a2-9d41-7c25-8e3f-1b6a4d7c9e20")
+                                @PathVariable(name = "id") UUID id);
 
 }

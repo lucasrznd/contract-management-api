@@ -102,18 +102,18 @@ class CompanyControllerImplTest {
 
     @Test
     public void findCompanyById_WithExistingId_ReturnsOk() throws Exception {
-        when(service.findById(1L)).thenReturn(COMPANY_RESPONSE);
+        when(service.findById(COMPANY_ID)).thenReturn(COMPANY_RESPONSE);
 
-        mockMvc.perform(get("/companies/" + 1))
+        mockMvc.perform(get("/companies/" + COMPANY_ID))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.businessName").value(COMPANY_RESPONSE.businessName()));
     }
 
     @Test
     public void findCompanyById_WithUnexistingId_ReturnsNotFound() throws Exception {
-        doThrow(ResourceNotFoundException.class).when(service).findById(1L);
+        doThrow(ResourceNotFoundException.class).when(service).findById(COMPANY_ID);
 
-        mockMvc.perform(get("/companies/" + 1))
+        mockMvc.perform(get("/companies/" + COMPANY_ID))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value(NOT_FOUND.getReasonPhrase()))
                 .andExpect(jsonPath("$.status").value(NOT_FOUND.value()));
@@ -121,9 +121,9 @@ class CompanyControllerImplTest {
 
     @Test
     public void updateCompany_WithExistingId_ReturnsOk() throws Exception {
-        when(service.update(1L, UPDATE_COMPANY_REQUEST)).thenReturn(COMPANY_RESPONSE);
+        when(service.update(COMPANY_ID, UPDATE_COMPANY_REQUEST)).thenReturn(COMPANY_RESPONSE);
 
-        mockMvc.perform(withFields(multipart(PUT, "/companies/" + 1), UPDATE_COMPANY_REQUEST))
+        mockMvc.perform(withFields(multipart(PUT, "/companies/" + COMPANY_ID), UPDATE_COMPANY_REQUEST))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.businessName").value(COMPANY_RESPONSE.businessName()));
     }
@@ -131,18 +131,18 @@ class CompanyControllerImplTest {
     @Test
     public void updateCompany_WithImage_PassesImageToService() throws Exception {
         var captor = ArgumentCaptor.forClass(UpdateCompanyRequest.class);
-        when(service.update(eq(1L), any(UpdateCompanyRequest.class))).thenReturn(COMPANY_RESPONSE);
+        when(service.update(eq(COMPANY_ID), any(UpdateCompanyRequest.class))).thenReturn(COMPANY_RESPONSE);
 
-        mockMvc.perform(withFields(multipart(PUT, "/companies/" + 1).file(COMPANY_IMAGE), UPDATE_COMPANY_REQUEST))
+        mockMvc.perform(withFields(multipart(PUT, "/companies/" + COMPANY_ID).file(COMPANY_IMAGE), UPDATE_COMPANY_REQUEST))
                 .andExpect(status().isOk());
 
-        verify(service).update(eq(1L), captor.capture());
+        verify(service).update(eq(COMPANY_ID), captor.capture());
         assertThat(captor.getValue().image().getBytes()).isEqualTo(COMPANY_IMAGE.getBytes());
     }
 
     @Test
     public void updateCompany_WithNonImageFile_ReturnsBadRequest() throws Exception {
-        mockMvc.perform(withFields(multipart(PUT, "/companies/" + 1).file(INVALID_COMPANY_IMAGE), UPDATE_COMPANY_REQUEST))
+        mockMvc.perform(withFields(multipart(PUT, "/companies/" + COMPANY_ID).file(INVALID_COMPANY_IMAGE), UPDATE_COMPANY_REQUEST))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors[0].fieldName").value("image"));
 
@@ -151,9 +151,9 @@ class CompanyControllerImplTest {
 
     @Test
     public void updateCompany_WithUnexistingId_ReturnsNotFound() throws Exception {
-        doThrow(ResourceNotFoundException.class).when(service).update(1L, UPDATE_COMPANY_REQUEST);
+        doThrow(ResourceNotFoundException.class).when(service).update(COMPANY_ID, UPDATE_COMPANY_REQUEST);
 
-        mockMvc.perform(withFields(multipart(PUT, "/companies/" + 1), UPDATE_COMPANY_REQUEST))
+        mockMvc.perform(withFields(multipart(PUT, "/companies/" + COMPANY_ID), UPDATE_COMPANY_REQUEST))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value(NOT_FOUND.getReasonPhrase()))
                 .andExpect(jsonPath("$.status").value(NOT_FOUND.value()));
@@ -204,16 +204,16 @@ class CompanyControllerImplTest {
 
     @Test
     public void deleteCompany_WithExistingId_ReturnsNoContent() throws Exception {
-        mockMvc.perform(delete("/companies/" + 1))
+        mockMvc.perform(delete("/companies/" + COMPANY_ID))
                 .andExpect(status().isNoContent())
                 .andExpect(jsonPath("$").doesNotExist());
     }
 
     @Test
     public void deleteCompany_WithUnexistingId_ReturnsNotFound() throws Exception {
-        doThrow(ResourceNotFoundException.class).when(service).delete(1L);
+        doThrow(ResourceNotFoundException.class).when(service).delete(COMPANY_ID);
 
-        mockMvc.perform(delete("/companies/" + 1))
+        mockMvc.perform(delete("/companies/" + COMPANY_ID))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value(NOT_FOUND.getReasonPhrase()))
                 .andExpect(jsonPath("$.status").value(NOT_FOUND.value()));

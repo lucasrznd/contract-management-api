@@ -14,6 +14,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 import static br.com.lucasrznd.contractmanagementapi.services.storage.StorageFolder.COMPANY_IMAGES;
 
 @Service
@@ -45,11 +47,11 @@ public class CompanyService {
         return Math.toIntExact(repository.count());
     }
 
-    public CompanyResponse findById(final Long id) {
+    public CompanyResponse findById(final UUID id) {
         return mapper.toResponse(find(id));
     }
 
-    public CompanyResponse update(final Long id, final UpdateCompanyRequest request) {
+    public CompanyResponse update(final UUID id, final UpdateCompanyRequest request) {
         ClientCompany entity = find(id);
         String oldImageKey = entity.getImageKey();
 
@@ -66,12 +68,12 @@ public class CompanyService {
         return response;
     }
 
-    private ClientCompany find(final Long id) {
+    private ClientCompany find(final UUID id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Object not found. Id: " + id + ", Type: " + ClientCompany.class.getSimpleName()));
     }
 
-    public void delete(Long id) {
+    public void delete(UUID id) {
         ClientCompany company = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Object not found. Id: " + id + ", Type: " + CompanyResponse.class.getSimpleName()));
 

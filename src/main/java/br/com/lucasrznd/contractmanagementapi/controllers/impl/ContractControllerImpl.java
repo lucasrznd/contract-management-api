@@ -14,6 +14,7 @@ import response.DocResponse;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 import static org.springframework.http.HttpHeaders.CONTENT_DISPOSITION;
 import static org.springframework.http.HttpStatus.CREATED;
@@ -46,12 +47,12 @@ public class ContractControllerImpl implements ContractController {
     }
 
     @Override
-    public ResponseEntity<List<ContractResponse>> list(LocalDate startDate, LocalDate endDate, Long companyId, Long sellerId) {
+    public ResponseEntity<List<ContractResponse>> list(LocalDate startDate, LocalDate endDate, UUID companyId, UUID sellerId) {
         return ResponseEntity.ok().body(service.list(startDate, endDate, companyId, sellerId));
     }
 
     @Override
-    public ResponseEntity<List<ContractResponse>> findByCompanyAndSeller(Long companyId, Long sellerId) {
+    public ResponseEntity<List<ContractResponse>> findByCompanyAndSeller(UUID companyId, UUID sellerId) {
         return ResponseEntity.ok().body(service.findByCompanyAndSeller(companyId, sellerId));
     }
 
@@ -66,7 +67,7 @@ public class ContractControllerImpl implements ContractController {
     }
 
     @Override
-    public ResponseEntity<byte[]> getPDF(Long id) {
+    public ResponseEntity<byte[]> getPDF(UUID id) {
         byte[] pdfBytes = service.getPDF(id);
 
         return ResponseEntity.ok()
@@ -76,7 +77,7 @@ public class ContractControllerImpl implements ContractController {
     }
 
     @Override
-    public ResponseEntity<ContractResponse> createDigitalDoc(Long id) {
+    public ResponseEntity<ContractResponse> createDigitalDoc(UUID id) {
         return ResponseEntity.ok().body(service.createDigitalDoc(id));
     }
 
@@ -86,17 +87,17 @@ public class ContractControllerImpl implements ContractController {
     }
 
     @Override
-    public ResponseEntity<ContractResponse> findById(Long id) {
+    public ResponseEntity<ContractResponse> findById(UUID id) {
         return ResponseEntity.ok().body(service.findById(id));
     }
 
     @Override
-    public ResponseEntity<ContractResponse> update(Long id, UpdateContractRequest request) {
+    public ResponseEntity<ContractResponse> update(UUID id, UpdateContractRequest request) {
         return ResponseEntity.ok().body(service.update(id, request));
     }
 
     @Override
-    public ResponseEntity<Void> delete(Long id) {
+    public ResponseEntity<Void> delete(UUID id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }

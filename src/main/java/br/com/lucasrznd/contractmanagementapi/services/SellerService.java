@@ -14,6 +14,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 import static br.com.lucasrznd.contractmanagementapi.services.storage.StorageFolder.SELLER_IMAGES;
 
 @Service
@@ -41,11 +43,11 @@ public class SellerService {
         return repository.findAll(TextSearchSpecification.of(text, SEARCH_FIELDS), pageable).map(mapper::toResponse);
     }
 
-    public SellerResponse findById(Long id) {
+    public SellerResponse findById(UUID id) {
         return mapper.toResponse(find(id));
     }
 
-    public SellerResponse update(final Long id, final UpdateSellerRequest request) {
+    public SellerResponse update(final UUID id, final UpdateSellerRequest request) {
         Seller seller = find(id);
         String oldImageKey = seller.getImageKey();
 
@@ -62,12 +64,12 @@ public class SellerService {
         return response;
     }
 
-    private Seller find(final Long id) {
+    private Seller find(final UUID id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Object not found. Id: " + id + ", Type: " + SellerResponse.class.getSimpleName()));
     }
 
-    public void delete(Long id) {
+    public void delete(UUID id) {
         Seller seller = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Object not found. Id: " + id + ", Type: " + SellerResponse.class.getSimpleName()));
 

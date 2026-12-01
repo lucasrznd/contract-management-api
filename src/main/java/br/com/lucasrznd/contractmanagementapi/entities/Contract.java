@@ -1,10 +1,12 @@
 package br.com.lucasrznd.contractmanagementapi.entities;
 
 import br.com.lucasrznd.contractmanagementapi.entities.enums.PaymentMethod;
+import br.com.lucasrznd.contractmanagementapi.utils.UuidV7;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -16,8 +18,8 @@ import java.time.LocalDate;
 public class Contract {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @UuidV7
+    private UUID id;
 
     @ManyToOne
     private ClientCompany clientCompany;

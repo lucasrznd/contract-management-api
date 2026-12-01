@@ -114,18 +114,18 @@ class SellerControllerImplTest {
 
     @Test
     public void findSellerById_WithExistingId_ReturnsOk() throws Exception {
-        when(service.findById(1L)).thenReturn(SELLER_RESPONSE);
+        when(service.findById(SELLER_ID)).thenReturn(SELLER_RESPONSE);
 
-        mockMvc.perform(get("/sellers/" + 1))
+        mockMvc.perform(get("/sellers/" + SELLER_ID))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value(SELLER_RESPONSE.name()));
     }
 
     @Test
     public void findSellerById_WithUnexistingId_ReturnsNotFound() throws Exception {
-        doThrow(ResourceNotFoundException.class).when(service).findById(1L);
+        doThrow(ResourceNotFoundException.class).when(service).findById(SELLER_ID);
 
-        mockMvc.perform(get("/sellers/" + 1))
+        mockMvc.perform(get("/sellers/" + SELLER_ID))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value(NOT_FOUND.getReasonPhrase()))
                 .andExpect(jsonPath("$.status").value(NOT_FOUND.value()));
@@ -133,9 +133,9 @@ class SellerControllerImplTest {
 
     @Test
     public void updateSeller_WithExistingId_ReturnsOk() throws Exception {
-        when(service.update(1L, UPDATE_SELLER_REQUEST)).thenReturn(SELLER_RESPONSE);
+        when(service.update(SELLER_ID, UPDATE_SELLER_REQUEST)).thenReturn(SELLER_RESPONSE);
 
-        mockMvc.perform(multipart(PUT, "/sellers/" + 1)
+        mockMvc.perform(multipart(PUT, "/sellers/" + SELLER_ID)
                         .param("name", UPDATE_SELLER_REQUEST.name())
                         .param("phoneNumber", UPDATE_SELLER_REQUEST.phoneNumber()))
                 .andExpect(status().isOk())
@@ -145,21 +145,21 @@ class SellerControllerImplTest {
     @Test
     public void updateSeller_WithImage_PassesImageToService() throws Exception {
         var captor = ArgumentCaptor.forClass(UpdateSellerRequest.class);
-        when(service.update(eq(1L), any(UpdateSellerRequest.class))).thenReturn(SELLER_RESPONSE);
+        when(service.update(eq(SELLER_ID), any(UpdateSellerRequest.class))).thenReturn(SELLER_RESPONSE);
 
-        mockMvc.perform(multipart(PUT, "/sellers/" + 1)
+        mockMvc.perform(multipart(PUT, "/sellers/" + SELLER_ID)
                         .file(SELLER_IMAGE)
                         .param("name", UPDATE_SELLER_REQUEST.name())
                         .param("phoneNumber", UPDATE_SELLER_REQUEST.phoneNumber()))
                 .andExpect(status().isOk());
 
-        verify(service).update(eq(1L), captor.capture());
+        verify(service).update(eq(SELLER_ID), captor.capture());
         assertThat(captor.getValue().image().getBytes()).isEqualTo(SELLER_IMAGE.getBytes());
     }
 
     @Test
     public void updateSeller_WithNonImageFile_ReturnsBadRequest() throws Exception {
-        mockMvc.perform(multipart(PUT, "/sellers/" + 1)
+        mockMvc.perform(multipart(PUT, "/sellers/" + SELLER_ID)
                         .file(INVALID_SELLER_IMAGE)
                         .param("name", UPDATE_SELLER_REQUEST.name())
                         .param("phoneNumber", UPDATE_SELLER_REQUEST.phoneNumber()))
@@ -171,9 +171,9 @@ class SellerControllerImplTest {
 
     @Test
     public void updateSeller_WithUnexistingId_ReturnsNotFound() throws Exception {
-        doThrow(ResourceNotFoundException.class).when(service).update(1L, UPDATE_SELLER_REQUEST);
+        doThrow(ResourceNotFoundException.class).when(service).update(SELLER_ID, UPDATE_SELLER_REQUEST);
 
-        mockMvc.perform(multipart(PUT, "/sellers/" + 1)
+        mockMvc.perform(multipart(PUT, "/sellers/" + SELLER_ID)
                         .param("name", UPDATE_SELLER_REQUEST.name())
                         .param("phoneNumber", UPDATE_SELLER_REQUEST.phoneNumber()))
                 .andExpect(status().isNotFound())
@@ -218,16 +218,16 @@ class SellerControllerImplTest {
 
     @Test
     public void deleteSeller_WithExistingId_ReturnsNoContent() throws Exception {
-        mockMvc.perform(delete("/sellers/" + 1))
+        mockMvc.perform(delete("/sellers/" + SELLER_ID))
                 .andExpect(status().isNoContent())
                 .andExpect(jsonPath("$").doesNotExist());
     }
 
     @Test
     public void deleteSeller_WithUnexistingId_ReturnsNotFound() throws Exception {
-        doThrow(ResourceNotFoundException.class).when(service).delete(1L);
+        doThrow(ResourceNotFoundException.class).when(service).delete(SELLER_ID);
 
-        mockMvc.perform(delete("/sellers/" + 1))
+        mockMvc.perform(delete("/sellers/" + SELLER_ID))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value(NOT_FOUND.getReasonPhrase()))
                 .andExpect(jsonPath("$.status").value(NOT_FOUND.value()));

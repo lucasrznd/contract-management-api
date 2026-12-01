@@ -204,32 +204,32 @@ class CompanyServiceTest {
 
     @Test
     public void findCompanyById_WithExistingId_ReturnsCompany() {
-        when(repository.findById(1L)).thenReturn(Optional.of(COMPANY_ENTITY));
+        when(repository.findById(COMPANY_ID)).thenReturn(Optional.of(COMPANY_ENTITY));
         when(mapper.toResponse(COMPANY_ENTITY)).thenReturn(COMPANY_RESPONSE);
 
-        var foundCompany = service.findById(1L);
+        var foundCompany = service.findById(COMPANY_ID);
 
         assertThat(foundCompany).isEqualTo(COMPANY_RESPONSE);
-        verify(repository).findById(1L);
+        verify(repository).findById(COMPANY_ID);
         verify(mapper).toResponse(COMPANY_ENTITY);
     }
 
     @Test
     public void findCompanyById_WithUnexistingId_ThrowsException() {
-        when(repository.findById(1L)).thenReturn(Optional.empty());
+        when(repository.findById(COMPANY_ID)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.findById(1L)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> service.findById(COMPANY_ID)).isInstanceOf(ResourceNotFoundException.class);
         verify(mapper, times(0)).toResponse(any());
     }
 
     @Test
     public void updateCompany_WithExistingId_ReturnsUpdatedCompany() {
-        when(repository.findById(1L)).thenReturn(Optional.of(COMPANY_ENTITY));
+        when(repository.findById(COMPANY_ID)).thenReturn(Optional.of(COMPANY_ENTITY));
         when(mapper.update(UPDATE_COMPANY_REQUEST, COMPANY_ENTITY)).thenReturn(UPDATED_ENTITY);
         when(repository.save(UPDATED_ENTITY)).thenReturn(UPDATED_ENTITY);
         when(mapper.toResponse(UPDATED_ENTITY)).thenReturn(COMPANY_RESPONSE);
 
-        var updatedCompany = service.update(1L, UPDATE_COMPANY_REQUEST);
+        var updatedCompany = service.update(COMPANY_ID, UPDATE_COMPANY_REQUEST);
 
         assertThat(updatedCompany).isNotNull();
         assertThat(UPDATED_ENTITY.getImageKey()).isEqualTo(COMPANY_IMAGE_KEY);
@@ -241,13 +241,13 @@ class CompanyServiceTest {
     @Test
     public void updateCompany_WithNewImage_ReplacesImageAndDeletesOldOne() {
         var company = newCompany(COMPANY_IMAGE_KEY);
-        when(repository.findById(1L)).thenReturn(Optional.of(company));
+        when(repository.findById(COMPANY_ID)).thenReturn(Optional.of(company));
         when(mapper.update(UPDATE_COMPANY_REQUEST_WITH_IMAGE, company)).thenReturn(company);
         when(storageService.upload(COMPANY_IMAGE, COMPANY_IMAGES)).thenReturn(NEW_IMAGE_KEY);
         when(repository.save(company)).thenReturn(company);
         when(mapper.toResponse(company)).thenReturn(COMPANY_RESPONSE);
 
-        service.update(1L, UPDATE_COMPANY_REQUEST_WITH_IMAGE);
+        service.update(COMPANY_ID, UPDATE_COMPANY_REQUEST_WITH_IMAGE);
 
         assertThat(company.getImageKey()).isEqualTo(NEW_IMAGE_KEY);
         verify(storageService).delete(COMPANY_IMAGE_KEY);
@@ -257,34 +257,34 @@ class CompanyServiceTest {
     @Test
     public void updateCompany_WithNewImageAndDeleteFailure_StillReturnsUpdatedCompany() {
         var company = newCompany(COMPANY_IMAGE_KEY);
-        when(repository.findById(1L)).thenReturn(Optional.of(company));
+        when(repository.findById(COMPANY_ID)).thenReturn(Optional.of(company));
         when(mapper.update(UPDATE_COMPANY_REQUEST_WITH_IMAGE, company)).thenReturn(company);
         when(storageService.upload(COMPANY_IMAGE, COMPANY_IMAGES)).thenReturn(NEW_IMAGE_KEY);
         when(repository.save(company)).thenReturn(company);
         when(mapper.toResponse(company)).thenReturn(COMPANY_RESPONSE);
         doThrow(StorageException.class).when(storageService).delete(COMPANY_IMAGE_KEY);
 
-        assertThat(service.update(1L, UPDATE_COMPANY_REQUEST_WITH_IMAGE)).isEqualTo(COMPANY_RESPONSE);
+        assertThat(service.update(COMPANY_ID, UPDATE_COMPANY_REQUEST_WITH_IMAGE)).isEqualTo(COMPANY_RESPONSE);
     }
 
     @Test
     public void updateCompany_WithNewImageAndRepositoryFailure_KeepsOldImage() {
         var company = newCompany(COMPANY_IMAGE_KEY);
-        when(repository.findById(1L)).thenReturn(Optional.of(company));
+        when(repository.findById(COMPANY_ID)).thenReturn(Optional.of(company));
         when(mapper.update(UPDATE_COMPANY_REQUEST_WITH_IMAGE, company)).thenReturn(company);
         when(storageService.upload(COMPANY_IMAGE, COMPANY_IMAGES)).thenReturn(NEW_IMAGE_KEY);
         when(repository.save(company)).thenThrow(DataIntegrityViolationException.class);
 
-        assertThatThrownBy(() -> service.update(1L, UPDATE_COMPANY_REQUEST_WITH_IMAGE)).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> service.update(COMPANY_ID, UPDATE_COMPANY_REQUEST_WITH_IMAGE)).isInstanceOf(DataIntegrityViolationException.class);
         verify(storageService).delete(NEW_IMAGE_KEY);
         verify(storageService, times(0)).delete(COMPANY_IMAGE_KEY);
     }
 
     @Test
     public void updateCompany_WithUnexistingId_ThrowsException() {
-        when(repository.findById(1L)).thenReturn(Optional.empty());
+        when(repository.findById(COMPANY_ID)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.update(1L, UPDATE_COMPANY_REQUEST)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> service.update(COMPANY_ID, UPDATE_COMPANY_REQUEST)).isInstanceOf(ResourceNotFoundException.class);
     }
 
     @Test
@@ -315,28 +315,28 @@ class CompanyServiceTest {
 
     @Test
     public void deleteCompany_WithExistingId_DoesNotThrowAnyException() {
-        when(repository.findById(1L)).thenReturn(Optional.of(COMPANY_ENTITY));
+        when(repository.findById(COMPANY_ID)).thenReturn(Optional.of(COMPANY_ENTITY));
 
-        assertThatCode(() -> service.delete(1L)).doesNotThrowAnyException();
-        verify(repository).findById(1L);
+        assertThatCode(() -> service.delete(COMPANY_ID)).doesNotThrowAnyException();
+        verify(repository).findById(COMPANY_ID);
         verify(repository).delete(any(ClientCompany.class));
         verify(storageService).delete(COMPANY_IMAGE_KEY);
     }
 
     @Test
     public void deleteCompany_WithRepositoryFailure_KeepsImage() {
-        when(repository.findById(1L)).thenReturn(Optional.of(COMPANY_ENTITY));
+        when(repository.findById(COMPANY_ID)).thenReturn(Optional.of(COMPANY_ENTITY));
         doThrow(DataIntegrityViolationException.class).when(repository).delete(COMPANY_ENTITY);
 
-        assertThatThrownBy(() -> service.delete(1L)).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> service.delete(COMPANY_ID)).isInstanceOf(DataIntegrityViolationException.class);
         verifyNoStorageChanges();
     }
 
     @Test
     public void deleteCompany_WithUnexistingId_ThrowsException() {
-        assertThatCode(() -> service.delete(1L)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatCode(() -> service.delete(COMPANY_ID)).isInstanceOf(ResourceNotFoundException.class);
 
-        verify(repository).findById(1L);
+        verify(repository).findById(COMPANY_ID);
         verify(repository, times(0)).delete(any(ClientCompany.class));
         verifyNoStorageChanges();
     }

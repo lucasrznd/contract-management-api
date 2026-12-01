@@ -22,6 +22,7 @@ import java.nio.file.Files;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 import java.util.Locale;
 
 @Service
@@ -66,13 +67,13 @@ public class ContractService {
         return repository.findLastFiveOrderByIdDesc().stream().map(mapper::toResponse).toList();
     }
 
-    public List<ContractResponse> list(LocalDate startDate, LocalDate endDate, Long companyId, Long sellerId) {
+    public List<ContractResponse> list(LocalDate startDate, LocalDate endDate, UUID companyId, UUID sellerId) {
         return repository
                 .findByCompanyAndSellerAndDateRange(startDate, endDate, companyId, sellerId)
                 .stream().map(mapper::toResponse).toList();
     }
 
-    public List<ContractResponse> findByCompanyAndSeller(Long companyId, Long sellerId) {
+    public List<ContractResponse> findByCompanyAndSeller(UUID companyId, UUID sellerId) {
         return repository.findByClientCompanyIdAndSellerId(companyId, sellerId)
                 .stream().map(mapper::toResponse).toList();
     }
@@ -95,7 +96,7 @@ public class ContractService {
         return NumberFormat.getCurrencyInstance(PT_BR).format(totalRevenue);
     }
 
-    public byte[] getPDF(final Long id) {
+    public byte[] getPDF(final UUID id) {
         try {
             Contract contract = find(id);
 
@@ -131,7 +132,7 @@ public class ContractService {
         return null;
     }
 
-    public ContractResponse createDigitalDoc(final Long id) {
+    public ContractResponse createDigitalDoc(final UUID id) {
         Contract contract = find(id);
 
         if (contract.getToken() == null) {
@@ -148,11 +149,11 @@ public class ContractService {
         return docResponse;
     }
 
-    public ContractResponse findById(final Long id) {
+    public ContractResponse findById(final UUID id) {
         return mapper.toResponse(find(id));
     }
 
-    public ContractResponse update(final Long id, final UpdateContractRequest request) {
+    public ContractResponse update(final UUID id, final UpdateContractRequest request) {
         Contract entity = find(id);
         Contract updatedContract = mapper.update(request, entity);
         updatedContract.setPdfPath(generatePDF(updatedContract));
@@ -160,12 +161,12 @@ public class ContractService {
         return mapper.toResponse(repository.save(updatedContract));
     }
 
-    private Contract find(final Long id) {
+    private Contract find(final UUID id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Object not found. Id: " + id + ", Type: " + ContractResponse.class.getSimpleName()));
     }
 
-    public void delete(final Long id) {
+    public void delete(final UUID id) {
         repository.delete(repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Object not found. Id: " + id + ", Type: " + ContractResponse.class.getSimpleName())));
     }
