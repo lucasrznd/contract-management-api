@@ -1,8 +1,11 @@
 -- Issue #6: same conversion as V8/V9, for contracts. No table references tb_contract.id.
 
--- Existing rows get base timestamp + old id, which keeps the original id order ("last five contracts").
+-- Existing rows get base timestamp + old id, which keeps the original id order ("last five contracts"). The base
+-- sits in the past, before any id the application generates (see V8).
 ALTER TABLE tb_contract ADD COLUMN uuid UUID;
-UPDATE tb_contract SET uuid = uuid_v7_from_ms((extract(EPOCH FROM now()) * 1000)::BIGINT + id);
+UPDATE tb_contract
+SET uuid = uuid_v7_from_ms((extract(EPOCH FROM now() - INTERVAL '1 day') * 1000)::BIGINT
+                               - (SELECT max(id) FROM tb_contract) + id);
 ALTER TABLE tb_contract ALTER COLUMN uuid SET NOT NULL;
 
 ALTER TABLE tb_contract DROP COLUMN id CASCADE;

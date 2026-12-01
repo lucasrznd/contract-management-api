@@ -1,8 +1,11 @@
 -- Issue #6: same conversion as V8, for companies. Uses uuid_v7_from_ms (created in V8, dropped in V10).
 
--- Existing rows get base timestamp + old id, which keeps the original id order.
+-- Existing rows get base timestamp + old id, which keeps the original id order. The base sits in the past,
+-- before any id the application generates (see V8).
 ALTER TABLE tb_company ADD COLUMN uuid UUID;
-UPDATE tb_company SET uuid = uuid_v7_from_ms((extract(EPOCH FROM now()) * 1000)::BIGINT + id);
+UPDATE tb_company
+SET uuid = uuid_v7_from_ms((extract(EPOCH FROM now() - INTERVAL '1 day') * 1000)::BIGINT
+                               - (SELECT max(id) FROM tb_company) + id);
 ALTER TABLE tb_company ALTER COLUMN uuid SET NOT NULL;
 
 -- Carry the relationship over to the new key.

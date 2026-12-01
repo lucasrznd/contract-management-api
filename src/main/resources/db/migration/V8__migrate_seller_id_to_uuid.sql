@@ -19,9 +19,13 @@ SELECT encode(
                'hex')::UUID
 $$;
 
--- Existing rows get base timestamp + old id, which keeps the original id order.
+-- Existing rows get base timestamp + old id, which keeps the original id order. The base is
+-- now - 1 day - max(id) ms, so every migrated id sorts before the ids the application generates from now on,
+-- even with gaps in the old ids or with the database clock ahead of the application's.
 ALTER TABLE tb_seller ADD COLUMN uuid UUID;
-UPDATE tb_seller SET uuid = uuid_v7_from_ms((extract(EPOCH FROM now()) * 1000)::BIGINT + id);
+UPDATE tb_seller
+SET uuid = uuid_v7_from_ms((extract(EPOCH FROM now() - INTERVAL '1 day') * 1000)::BIGINT
+                               - (SELECT max(id) FROM tb_seller) + id);
 ALTER TABLE tb_seller ALTER COLUMN uuid SET NOT NULL;
 
 -- Carry the relationship over to the new key.
