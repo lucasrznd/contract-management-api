@@ -141,32 +141,32 @@ class ContractServiceTest {
 
     @Test
     public void findContractById_WithExistingId_ReturnsContract() {
-        when(repository.findById(1L)).thenReturn(Optional.of(CONTRACT_ENTITY));
+        when(repository.findById(CONTRACT_ID)).thenReturn(Optional.of(CONTRACT_ENTITY));
         when(mapper.toResponse(CONTRACT_ENTITY)).thenReturn(CONTRACT_RESPONSE);
 
-        var foundContract = service.findById(1L);
+        var foundContract = service.findById(CONTRACT_ID);
 
         assertThat(foundContract).isEqualTo(CONTRACT_RESPONSE);
-        verify(repository).findById(1L);
+        verify(repository).findById(CONTRACT_ID);
         verify(mapper).toResponse(CONTRACT_ENTITY);
     }
 
     @Test
     public void findContractById_WithUnexistingId_ThrowsException() {
-        when(repository.findById(1L)).thenReturn(Optional.empty());
+        when(repository.findById(CONTRACT_ID)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.findById(1L)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> service.findById(CONTRACT_ID)).isInstanceOf(ResourceNotFoundException.class);
         verify(mapper, times(0)).toResponse(any());
     }
 
     @Test
     public void updateContract_WithExistingId_ReturnsUpdatedContract() {
-        when(repository.findById(1L)).thenReturn(Optional.of(CONTRACT_ENTITY));
+        when(repository.findById(CONTRACT_ID)).thenReturn(Optional.of(CONTRACT_ENTITY));
         when(mapper.update(UPDATE_CONTRACT_REQUEST, CONTRACT_ENTITY)).thenReturn(UPDATED_ENTITY);
         when(repository.save(UPDATED_ENTITY)).thenReturn(UPDATED_ENTITY);
         when(mapper.toResponse(UPDATED_ENTITY)).thenReturn(CONTRACT_RESPONSE);
 
-        var updatedContract = service.update(1L, UPDATE_CONTRACT_REQUEST);
+        var updatedContract = service.update(CONTRACT_ID, UPDATE_CONTRACT_REQUEST);
 
         assertThat(updatedContract).isNotNull();
         verify(mapper).update(UPDATE_CONTRACT_REQUEST, CONTRACT_ENTITY);
@@ -175,9 +175,9 @@ class ContractServiceTest {
 
     @Test
     public void updateContract_WithUnexistingId_ThrowsException() {
-        when(repository.findById(1L)).thenReturn(Optional.empty());
+        when(repository.findById(CONTRACT_ID)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> service.update(1L, UPDATE_CONTRACT_REQUEST)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> service.update(CONTRACT_ID, UPDATE_CONTRACT_REQUEST)).isInstanceOf(ResourceNotFoundException.class);
     }
 
     @Test
@@ -263,18 +263,18 @@ class ContractServiceTest {
 
     @Test
     public void deleteContract_WithExistingId_DoesNotThrowAnyException() {
-        when(repository.findById(1L)).thenReturn(Optional.of(CONTRACT_ENTITY));
+        when(repository.findById(CONTRACT_ID)).thenReturn(Optional.of(CONTRACT_ENTITY));
 
-        assertThatCode(() -> service.delete(1L)).doesNotThrowAnyException();
-        verify(repository).findById(1L);
+        assertThatCode(() -> service.delete(CONTRACT_ID)).doesNotThrowAnyException();
+        verify(repository).findById(CONTRACT_ID);
         verify(repository).delete(any(Contract.class));
     }
 
     @Test
     public void deleteContract_WithUnexistingId_ThrowsException() {
-        assertThatCode(() -> service.delete(1L)).isInstanceOf(ResourceNotFoundException.class);
+        assertThatCode(() -> service.delete(CONTRACT_ID)).isInstanceOf(ResourceNotFoundException.class);
 
-        verify(repository).findById(1L);
+        verify(repository).findById(CONTRACT_ID);
         verify(repository, times(0)).delete(any(Contract.class));
     }
 

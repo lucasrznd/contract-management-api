@@ -67,7 +67,7 @@ public class ContractControllerImpl implements ContractController {
     }
 
     @Override
-    public ResponseEntity<byte[]> getPDF(Long id) {
+    public ResponseEntity<byte[]> getPDF(UUID id) {
         byte[] pdfBytes = service.getPDF(id);
 
         return ResponseEntity.ok()
@@ -77,7 +77,7 @@ public class ContractControllerImpl implements ContractController {
     }
 
     @Override
-    public ResponseEntity<ContractResponse> createDigitalDoc(Long id) {
+    public ResponseEntity<ContractResponse> createDigitalDoc(UUID id) {
         return ResponseEntity.ok().body(service.createDigitalDoc(id));
     }
 
@@ -87,17 +87,17 @@ public class ContractControllerImpl implements ContractController {
     }
 
     @Override
-    public ResponseEntity<ContractResponse> findById(Long id) {
+    public ResponseEntity<ContractResponse> findById(UUID id) {
         return ResponseEntity.ok().body(service.findById(id));
     }
 
     @Override
-    public ResponseEntity<ContractResponse> update(Long id, UpdateContractRequest request) {
+    public ResponseEntity<ContractResponse> update(UUID id, UpdateContractRequest request) {
         return ResponseEntity.ok().body(service.update(id, request));
     }
 
     @Override
-    public ResponseEntity<Void> delete(Long id) {
+    public ResponseEntity<Void> delete(UUID id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }

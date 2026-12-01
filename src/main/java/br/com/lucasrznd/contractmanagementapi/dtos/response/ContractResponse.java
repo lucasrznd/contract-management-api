@@ -3,8 +3,9 @@ package br.com.lucasrznd.contractmanagementapi.dtos.response;
 import br.com.lucasrznd.contractmanagementapi.entities.enums.PaymentMethod;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
-public record ContractResponse(Long id,
+public record ContractResponse(UUID id,
                                String companyTradeName,
                                String sellerName,
                                String sellerImageUrl,

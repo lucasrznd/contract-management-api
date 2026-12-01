@@ -134,8 +134,8 @@ public interface ContractController {
                     mediaType = APPLICATION_JSON_VALUE, array = @ArraySchema(schema = @Schema(implementation = StandardError.class))))
     })
     @GetMapping("/{id}/pdf")
-    ResponseEntity<byte[]> getPDF(@Parameter(description = "Contract id", required = true, example = "1")
-                                  @PathVariable(name = "id") Long id);
+    ResponseEntity<byte[]> getPDF(@Parameter(description = "Contract id", required = true, example = "0196f8a2-b6e0-7d18-a4c9-3f2e8b5d1a74")
+                                  @PathVariable(name = "id") UUID id);
 
     @Operation(summary = "Create digital document with external lib")
     @ApiResponses(value = {
@@ -144,8 +144,8 @@ public interface ContractController {
                     mediaType = APPLICATION_JSON_VALUE, array = @ArraySchema(schema = @Schema(implementation = StandardError.class))))
     })
     @PutMapping("/{id}/create-doc")
-    ResponseEntity<ContractResponse> createDigitalDoc(@Parameter(description = "Contract id", required = true, example = "1")
-                                                      @PathVariable(name = "id") Long id);
+    ResponseEntity<ContractResponse> createDigitalDoc(@Parameter(description = "Contract id", required = true, example = "0196f8a2-b6e0-7d18-a4c9-3f2e8b5d1a74")
+                                                      @PathVariable(name = "id") UUID id);
 
     @Operation(summary = "Get document by token")
     @ApiResponses(value = {
@@ -169,8 +169,8 @@ public interface ContractController {
                     mediaType = APPLICATION_JSON_VALUE, schema = @Schema(implementation = StandardError.class)))
     })
     @GetMapping("/{id}")
-    ResponseEntity<ContractResponse> findById(@Parameter(description = "Contract id", required = true, example = "1")
-                                              @PathVariable(name = "id") Long id);
+    ResponseEntity<ContractResponse> findById(@Parameter(description = "Contract id", required = true, example = "0196f8a2-b6e0-7d18-a4c9-3f2e8b5d1a74")
+                                              @PathVariable(name = "id") UUID id);
 
     @Operation(summary = "Update contract")
     @ApiResponses(value = {
@@ -186,8 +186,8 @@ public interface ContractController {
             ))
     })
     @PutMapping("/{id}")
-    ResponseEntity<ContractResponse> update(@Parameter(description = "Contract id", required = true, example = "1")
-                                            @PathVariable(name = "id") Long id,
+    ResponseEntity<ContractResponse> update(@Parameter(description = "Contract id", required = true, example = "0196f8a2-b6e0-7d18-a4c9-3f2e8b5d1a74")
+                                            @PathVariable(name = "id") UUID id,
                                             @RequestBody @Valid UpdateContractRequest request);
 
     @Operation(summary = "Delete contract")
@@ -201,7 +201,7 @@ public interface ContractController {
                     mediaType = APPLICATION_JSON_VALUE, array = @ArraySchema(schema = @Schema(implementation = StandardError.class))))
     })
     @DeleteMapping("/{id}")
-    ResponseEntity<Void> delete(@Parameter(description = "Contract id", required = true, example = "1")
-                                @PathVariable(name = "id") Long id);
+    ResponseEntity<Void> delete(@Parameter(description = "Contract id", required = true, example = "0196f8a2-b6e0-7d18-a4c9-3f2e8b5d1a74")
+                                @PathVariable(name = "id") UUID id);
 
 }

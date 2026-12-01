@@ -78,18 +78,18 @@ class ContractControllerImplTest {
 
     @Test
     public void findContractById_WithExistingId_ReturnsOk() throws Exception {
-        when(service.findById(1L)).thenReturn(CONTRACT_RESPONSE);
+        when(service.findById(CONTRACT_ID)).thenReturn(CONTRACT_RESPONSE);
 
-        mockMvc.perform(get("/contracts/" + 1))
+        mockMvc.perform(get("/contracts/" + CONTRACT_ID))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.advertisingOrder").value(CONTRACT_RESPONSE.advertisingOrder()));
     }
 
     @Test
     public void findContractById_WithUnexistingId_ReturnsNotFound() throws Exception {
-        doThrow(ResourceNotFoundException.class).when(service).findById(1L);
+        doThrow(ResourceNotFoundException.class).when(service).findById(CONTRACT_ID);
 
-        mockMvc.perform(get("/contracts/" + 1))
+        mockMvc.perform(get("/contracts/" + CONTRACT_ID))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value(NOT_FOUND.getReasonPhrase()))
                 .andExpect(jsonPath("$.status").value(NOT_FOUND.value()));
@@ -97,18 +97,18 @@ class ContractControllerImplTest {
 
     @Test
     public void updateContract_WithExistingId_ReturnsOk() throws Exception {
-        when(service.update(1L, UPDATE_CONTRACT_REQUEST)).thenReturn(CONTRACT_RESPONSE);
+        when(service.update(CONTRACT_ID, UPDATE_CONTRACT_REQUEST)).thenReturn(CONTRACT_RESPONSE);
 
-        mockMvc.perform(put("/contracts/" + 1).contentType(APPLICATION_JSON).content(toJson(UPDATE_CONTRACT_REQUEST)))
+        mockMvc.perform(put("/contracts/" + CONTRACT_ID).contentType(APPLICATION_JSON).content(toJson(UPDATE_CONTRACT_REQUEST)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.companyTradeName").value(UPDATE_CONTRACT_REQUEST.clientCompany().tradeName()));
     }
 
     @Test
     public void updateContract_WithUnexistingId_ReturnsNotFound() throws Exception {
-        doThrow(ResourceNotFoundException.class).when(service).update(1L, UPDATE_CONTRACT_REQUEST);
+        doThrow(ResourceNotFoundException.class).when(service).update(CONTRACT_ID, UPDATE_CONTRACT_REQUEST);
 
-        mockMvc.perform(put("/contracts/" + 1).contentType(APPLICATION_JSON).content(toJson(UPDATE_CONTRACT_REQUEST)))
+        mockMvc.perform(put("/contracts/" + CONTRACT_ID).contentType(APPLICATION_JSON).content(toJson(UPDATE_CONTRACT_REQUEST)))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value(NOT_FOUND.getReasonPhrase()))
                 .andExpect(jsonPath("$.status").value(NOT_FOUND.value()));
@@ -201,16 +201,16 @@ class ContractControllerImplTest {
 
     @Test
     public void deleteContract_WithExistingId_ReturnsNoContent() throws Exception {
-        mockMvc.perform(delete("/contracts/" + 1))
+        mockMvc.perform(delete("/contracts/" + CONTRACT_ID))
                 .andExpect(status().isNoContent())
                 .andExpect(jsonPath("$").doesNotExist());
     }
 
     @Test
     public void deleteContract_WithUnexistingId_ReturnsNotFound() throws Exception {
-        doThrow(ResourceNotFoundException.class).when(service).delete(1L);
+        doThrow(ResourceNotFoundException.class).when(service).delete(CONTRACT_ID);
 
-        mockMvc.perform(delete("/contracts/" + 1))
+        mockMvc.perform(delete("/contracts/" + CONTRACT_ID))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value(NOT_FOUND.getReasonPhrase()))
                 .andExpect(jsonPath("$.status").value(NOT_FOUND.value()));
