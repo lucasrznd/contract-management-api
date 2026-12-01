@@ -34,11 +34,14 @@ class ContractRepositorySearchTest extends AbstractPostgresRepositoryTest {
     @Autowired
     private EntityManager entityManager;
 
+    private ClientCompany padaria;
+    private Seller joao;
+
     @BeforeEach
     void setUp() {
-        ClientCompany padaria = companyRepository.save(company("Padaria São José Ltda", "Padaria São José"));
+        padaria = companyRepository.save(company("Padaria São José Ltda", "Padaria São José"));
         ClientCompany avila = companyRepository.save(company("Auto Peças Ávila Ltda", "Ávila Auto Peças"));
-        Seller joao = sellerRepository.save(new Seller(null, "João Teodoro", "43988887777", null));
+        joao = sellerRepository.save(new Seller(null, "João Teodoro", "43988887777", null));
         Seller maria = sellerRepository.save(new Seller(null, "Maria Conceição", "43911112222", null));
 
         repository.saveAll(List.of(
@@ -105,6 +108,27 @@ class ContractRepositorySearchTest extends AbstractPostgresRepositoryTest {
 
         assertThat(page.getContent()).extracting(Contract::getAdvertisingOrder).containsExactly("PI-2026-001", "PI-2026-002");
         assertThat(page.getTotalElements()).isEqualTo(3);
+    }
+
+    @Test
+    void findByCompanyAndSellerAndDateRange_WithoutFilters_ReturnsContractsInRange() {
+        var contracts = repository.findByCompanyAndSellerAndDateRange(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 31), null, null);
+
+        assertThat(contracts).hasSize(4);
+    }
+
+    @Test
+    void findByCompanyAndSellerAndDateRange_WithCompanyAndSeller_FiltersContracts() {
+        var contracts = repository.findByCompanyAndSellerAndDateRange(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 31),
+                padaria.getId(), joao.getId());
+
+        assertThat(contracts).extracting(Contract::getAdvertisingOrder).containsExactly("PI-2026-001");
+    }
+
+    @Test
+    void findLastFiveOrderByIdDesc_ReturnsNewestContractsFirst() {
+        assertThat(repository.findLastFiveOrderByIdDesc()).extracting(Contract::getAdvertisingOrder)
+                .containsExactly("PI-SEM-EMPRESA", "PI-2026-003", "PI-2026-002", "PI-2026-001");
     }
 
     private List<String> searchOrders(final String text) {

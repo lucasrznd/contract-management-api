@@ -25,7 +25,8 @@ class UuidV7GeneratorTest {
 
         long timestamp = uuid.getMostSignificantBits() >>> 16;
 
-        assertThat(timestamp).isBetween(before, after);
+        // After a burst that ran the counter out (see the test below), the timestamp may run a few ms ahead of the clock
+        assertThat(timestamp).isBetween(before, after + 1_000);
     }
 
     @Test
@@ -34,8 +35,19 @@ class UuidV7GeneratorTest {
         Thread.sleep(2);
         UUID second = UuidV7Generator.generate();
 
-        // PostgreSQL compares uuid as unsigned bytes; the timestamp prefix is always positive, so it matches the string order
+        // PostgreSQL compares uuid as unsigned bytes, which matches the order of the lowercase hex strings
         assertThat(first.toString()).isLessThan(second.toString());
+    }
+
+    @Test
+    void generate_InTheSameMillisecond_ShouldStayOrdered() {
+        // Thousands of ids per millisecond, which also runs the counter out and moves the timestamp forward
+        UUID previous = UuidV7Generator.generate();
+        for (int i = 0; i < 100_000; i++) {
+            UUID next = UuidV7Generator.generate();
+            assertThat(next.toString()).isGreaterThan(previous.toString());
+            previous = next;
+        }
     }
 
     @Test
