@@ -67,13 +67,13 @@ public class ContractService {
         return repository.findLastFiveOrderByIdDesc().stream().map(mapper::toResponse).toList();
     }
 
-    public List<ContractResponse> list(LocalDate startDate, LocalDate endDate, Long companyId, UUID sellerId) {
+    public List<ContractResponse> list(LocalDate startDate, LocalDate endDate, UUID companyId, UUID sellerId) {
         return repository
                 .findByCompanyAndSellerAndDateRange(startDate, endDate, companyId, sellerId)
                 .stream().map(mapper::toResponse).toList();
     }
 
-    public List<ContractResponse> findByCompanyAndSeller(Long companyId, UUID sellerId) {
+    public List<ContractResponse> findByCompanyAndSeller(UUID companyId, UUID sellerId) {
         return repository.findByClientCompanyIdAndSellerId(companyId, sellerId)
                 .stream().map(mapper::toResponse).toList();
     }

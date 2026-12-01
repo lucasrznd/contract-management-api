@@ -88,8 +88,8 @@ public interface ContractController {
                                                 @RequestParam(name = "startDate") LocalDate startDate,
                                                 @Parameter(description = "End Date", example = "2024-09-01")
                                                 @RequestParam(name = "endDate") LocalDate endDate,
-                                                @Parameter(description = "Company Id", example = "1")
-                                                @RequestParam(name = "companyId", required = false) Long companyId,
+                                                @Parameter(description = "Company Id", example = "0196f8a2-9d41-7c25-8e3f-1b6a4d7c9e20")
+                                                @RequestParam(name = "companyId", required = false) UUID companyId,
                                                 @Parameter(description = "Seller Id", example = "0196f8a2-7c3e-7a41-9b2d-5e8f4c1a2b3c")
                                                 @RequestParam(name = "sellerId", required = false) UUID sellerId);
 
@@ -101,8 +101,8 @@ public interface ContractController {
                     mediaType = APPLICATION_JSON_VALUE, schema = @Schema(implementation = StandardError.class)))
     })
     @GetMapping("/find")
-    ResponseEntity<List<ContractResponse>> findByCompanyAndSeller(@Parameter(description = "Company Id", example = "1")
-                                                                  @RequestParam(name = "companyId") Long companyId,
+    ResponseEntity<List<ContractResponse>> findByCompanyAndSeller(@Parameter(description = "Company Id", example = "0196f8a2-9d41-7c25-8e3f-1b6a4d7c9e20")
+                                                                  @RequestParam(name = "companyId") UUID companyId,
                                                                   @Parameter(description = "Seller Id", example = "0196f8a2-7c3e-7a41-9b2d-5e8f4c1a2b3c")
                                                                   @RequestParam(name = "sellerId") UUID sellerId);
 

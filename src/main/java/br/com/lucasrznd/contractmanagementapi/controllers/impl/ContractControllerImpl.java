@@ -47,12 +47,12 @@ public class ContractControllerImpl implements ContractController {
     }
 
     @Override
-    public ResponseEntity<List<ContractResponse>> list(LocalDate startDate, LocalDate endDate, Long companyId, UUID sellerId) {
+    public ResponseEntity<List<ContractResponse>> list(LocalDate startDate, LocalDate endDate, UUID companyId, UUID sellerId) {
         return ResponseEntity.ok().body(service.list(startDate, endDate, companyId, sellerId));
     }
 
     @Override
-    public ResponseEntity<List<ContractResponse>> findByCompanyAndSeller(Long companyId, UUID sellerId) {
+    public ResponseEntity<List<ContractResponse>> findByCompanyAndSeller(UUID companyId, UUID sellerId) {
         return ResponseEntity.ok().body(service.findByCompanyAndSeller(companyId, sellerId));
     }
 

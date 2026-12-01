@@ -11,6 +11,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.UUID;
+
 import static org.springframework.http.HttpStatus.CREATED;
 
 @RestController
@@ -35,17 +37,17 @@ public class CompanyControllerImpl implements CompanyController {
     }
 
     @Override
-    public ResponseEntity<CompanyResponse> findById(Long id) {
+    public ResponseEntity<CompanyResponse> findById(UUID id) {
         return ResponseEntity.ok().body(service.findById(id));
     }
 
     @Override
-    public ResponseEntity<CompanyResponse> update(Long id, UpdateCompanyRequest request) {
+    public ResponseEntity<CompanyResponse> update(UUID id, UpdateCompanyRequest request) {
         return ResponseEntity.ok().body(service.update(id, request));
     }
 
     @Override
-    public ResponseEntity<Void> delete(Long id) {
+    public ResponseEntity<Void> delete(UUID id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }

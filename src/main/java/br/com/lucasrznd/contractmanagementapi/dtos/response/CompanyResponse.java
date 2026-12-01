@@ -1,6 +1,8 @@
 package br.com.lucasrznd.contractmanagementapi.dtos.response;
 
-public record CompanyResponse(Long id,
+import java.util.UUID;
+
+public record CompanyResponse(UUID id,
                               String businessName,
                               String tradeName,
                               String registrationNumber,
